@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Comprehensive Checkup",
+    "description": "Routine dental examination, cleaning, and preventative care to keep your smile healthy.",
+    "image": "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "title": "Teeth Whitening",
+    "description": "Professional teeth whitening services for a brighter, more confident smile.",
+    "image": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "title": "Orthodontics",
+    "description": "Clear aligners and traditional braces to straighten teeth and correct bites.",
+    "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "title": "Dental Implants",
+    "description": "Permanent replacements for missing teeth that look and function like natural teeth.",
+    "image": "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "title": "Root Canal Therapy",
+    "description": "Relieve tooth pain and save your natural tooth with our comfortable treatments.",
+    "image": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "title": "Pediatric Dentistry",
+    "description": "Gentle and friendly dental care tailored specifically for children's oral health.",
+    "image": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80"
+  }
+]

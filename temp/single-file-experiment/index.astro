@@ -1,0 +1,539 @@
+---
+const services = [
+  {
+    id: 'dental-checkup',
+    title: 'Comprehensive Checkup',
+    description: 'Routine dental examination, cleaning, and preventative care to keep your smile healthy.'
+  },
+  {
+    id: 'teeth-whitening',
+    title: 'Teeth Whitening',
+    description: 'Professional teeth whitening services for a brighter, more confident smile.'
+  },
+  {
+    id: 'orthodontics',
+    title: 'Orthodontics',
+    description: 'Clear aligners and traditional braces to straighten teeth and correct bites.'
+  },
+  {
+    id: 'dental-implants',
+    title: 'Dental Implants',
+    description: 'Permanent replacements for missing teeth that look and function like natural teeth.'
+  },
+  {
+    id: 'root-canal',
+    title: 'Root Canal Therapy',
+    description: 'Relieve tooth pain and save your natural tooth with our comfortable root canal treatments.'
+  },
+  {
+    id: 'pediatric-dentistry',
+    title: 'Pediatric Dentistry',
+    description: "Gentle and friendly dental care tailored specifically for children's oral health."
+  }
+];
+
+const testimonials = [
+  {
+    id: 1,
+    name: 'Sarah Jenkins',
+    review:
+      'The staff here is incredibly friendly and professional. I used to be terrified of the dentist, but they made me feel completely at ease. Highly recommend!',
+    rating: 5
+  },
+  {
+    id: 2,
+    name: 'Michael Chen',
+    review:
+      'Got my teeth whitened here before my wedding. The results were fantastic, and the process was quick and painless. Dr. Smith is great.',
+    rating: 5
+  },
+  {
+    id: 3,
+    name: 'Amanda Rivera',
+    review:
+      'Brought my two kids in for their first checkup. The pediatric team was wonderful and patient. My kids actually enjoyed their visit!',
+    rating: 5
+  },
+  {
+    id: 4,
+    name: 'James Thompson',
+    review:
+      'Had to get a root canal and was dreading it, but it went smoothly. Zero pain the next day. They really know what they are doing.',
+    rating: 4
+  }
+];
+
+const whatsappMessage = encodeURIComponent('Hi Pearl Dental, I would like to book an appointment.');
+const whatsappUrl = `https://wa.me/919999999999?text=${whatsappMessage}`;
+const mapLink = 'https://maps.google.com/?q=123+Smile+Avenue+City+Center+Bengaluru';
+const mapEmbed = 'https://www.google.com/maps?q=123+Smile+Avenue+City+Center+Bengaluru&output=embed';
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="Dental checkups, whitening, braces, implants, and pediatric dentistry with easy WhatsApp booking and map directions."
+    />
+    <title>Pearl Dental Clinic | Single-File Experiment</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">*</span>
+          <span>Pearl Dental</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#location">Location</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer noopener">WhatsApp</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-content">
+          <p class="eyebrow">Modern Care. Warm Experience.</p>
+          <h1>Healthy smiles for every age, from first tooth to forever care.</h1>
+          <p>
+            From preventive checkups to cosmetic and advanced procedures, Pearl Dental delivers
+            comfortable, high-quality treatment with a patient-first approach.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Explore Services</a>
+            <a class="btn btn-whatsapp-large" href={whatsappUrl} target="_blank" rel="noreferrer noopener">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-badge" aria-hidden="true">
+          <span>4.9/5</span>
+          <p>patient satisfaction rating from local families and professionals.</p>
+        </div>
+      </section>
+
+      <section id="services" class="container section-block">
+        <div class="section-heading">
+          <p>What We Offer</p>
+          <h2>Dental services tailored to your smile goals</h2>
+        </div>
+        <div class="service-grid">
+          {
+            services.map((service) => (
+              <article class="service-card">
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="testimonials" class="container section-block">
+        <div class="section-heading">
+          <p>Patient Voices</p>
+          <h2>Testimonials from our dental family</h2>
+        </div>
+        <div class="testimonial-grid">
+          {
+            testimonials.map((item) => (
+              <article class="testimonial-card">
+                <p class="stars" aria-label={`Rated ${item.rating} out of 5 stars`}>
+                  {'★'.repeat(item.rating)}{'☆'.repeat(5 - item.rating)}
+                </p>
+                <p class="quote">"{item.review}"</p>
+                <p class="name">- {item.name}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="location" class="container section-block location-panel">
+        <div class="location-content">
+          <p class="eyebrow">Find Us Fast</p>
+          <h2>Easy location redirection for clinic visits</h2>
+          <p>
+            Use the maps button below to open navigation directly to our clinic. Ideal for first-time
+            patients and emergency visits.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href={mapLink} target="_blank" rel="noreferrer noopener">Open in Google Maps</a>
+            <a class="btn btn-whatsapp-large" href={whatsappUrl} target="_blank" rel="noreferrer noopener">WhatsApp for Quick Help</a>
+          </div>
+        </div>
+        <iframe
+          title="Pearl Dental clinic map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src={mapEmbed}
+        ></iframe>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <section>
+          <h2>Pearl Dental Clinic</h2>
+          <p>Gentle, modern, and family-focused dental care for every smile.</p>
+          <p class="copyright">&copy; {currentYear} Pearl Dental Clinic. All Rights Reserved.</p>
+        </section>
+        <section>
+          <h2>Visit Us</h2>
+          <p>
+            123 Smile Avenue<br />
+            City Center<br />
+            Bengaluru, 560001
+          </p>
+          <a class="footer-link" href={mapLink} target="_blank" rel="noreferrer noopener">
+            Open Location in Maps
+          </a>
+        </section>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+  :root {
+    --bg: #f7fbfb;
+    --ink: #0f172a;
+    --muted: #475569;
+    --primary: #0e7490;
+    --primary-strong: #0f766e;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(14, 116, 144, 0.14), transparent 26%),
+      radial-gradient(circle at 88% 6%, rgba(245, 158, 11, 0.16), transparent 23%),
+      var(--bg);
+    color: var(--ink);
+    font-family: 'Sora', 'Segoe UI', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: 0.01em;
+  }
+
+  .container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(7px);
+    background-color: rgba(247, 251, 251, 0.8);
+    border-bottom: 1px solid rgba(71, 85, 105, 0.14);
+  }
+
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+  }
+
+  .nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.05rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-list a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.65rem 1rem;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .btn-primary {
+    background: linear-gradient(140deg, #0e7490, #155e75);
+    color: #fff;
+    box-shadow: 0 8px 24px -14px rgba(15, 118, 110, 0.65);
+  }
+
+  .btn-whatsapp,
+  .btn-whatsapp-large {
+    color: #fff;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    box-shadow: 0 10px 20px -10px rgba(34, 197, 94, 0.6);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    padding: 3.2rem 0 1.4rem;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.05;
+    margin: 0.45rem 0 1rem;
+  }
+
+  .hero-content > p {
+    font-size: 1.05rem;
+    color: #334155;
+    max-width: 60ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+
+  .hero-badge {
+    padding: 1.4rem;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff, #ecfeff);
+    border: 1px solid rgba(14, 116, 144, 0.2);
+    box-shadow: 0 16px 35px -28px rgba(15, 23, 42, 0.7);
+  }
+
+  .hero-badge span {
+    display: inline-block;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #0f766e;
+  }
+
+  .hero-badge p {
+    margin-top: 0.6rem;
+    color: #334155;
+  }
+
+  .section-block {
+    padding: 3rem 0;
+  }
+
+  .section-heading {
+    margin-bottom: 2rem;
+  }
+
+  .section-heading p {
+    margin: 0;
+    color: #0e7490;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .section-heading h2 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: #0f172a;
+  }
+
+  .service-grid,
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card,
+  .testimonial-card {
+    background: #fff;
+    border: 1px solid rgba(71, 85, 105, 0.15);
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 14px 30px -28px rgba(15, 23, 42, 0.75);
+  }
+
+  .service-card p {
+    color: #475569;
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  .stars {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: #eab308;
+  }
+
+  .quote {
+    margin: 1rem 0;
+    color: #1e293b;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .name {
+    margin: 0;
+    font-weight: 700;
+    color: #0f766e;
+  }
+
+  .location-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
+    background: linear-gradient(135deg, #ffffff, #ecfeff);
+    border: 1px solid rgba(14, 116, 144, 0.15);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px -15px rgba(14, 116, 144, 0.3);
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  iframe {
+    width: 100%;
+    min-height: 320px;
+    border: 0;
+    border-radius: 12px;
+    background: #e2e8f0;
+  }
+
+  .site-footer {
+    margin-top: 4rem;
+    padding: 3rem 0;
+    background: #0f172a;
+    color: #e2e8f0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .site-footer h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .site-footer p {
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .copyright {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+
+  .footer-link {
+    color: #38bdf8;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 980px) {
+    .hero,
+    .service-grid,
+    .testimonial-grid,
+    .location-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .section-block {
+      padding: 2.5rem 0;
+    }
+
+    .location-panel {
+      padding: 1.5rem;
+      gap: 1.5rem;
+    }
+
+    iframe {
+      min-height: 280px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .nav-list {
+      display: none;
+    }
+
+    .btn-whatsapp {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

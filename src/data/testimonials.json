@@ -1,0 +1,30 @@
+[
+  {
+    "stars": "★★★★★",
+    "quote": "The staff here is incredibly friendly and professional. I used to be terrified of the dentist, but they made me feel completely at ease. Highly recommend!",
+    "initials": "SJ",
+    "author": "Sarah Jenkins",
+    "role": "Regular Patient"
+  },
+  {
+    "stars": "★★★★★",
+    "quote": "Got my teeth whitened here before my wedding. The results were fantastic, and the process was quick and painless. Dr. Smith is great.",
+    "initials": "MC",
+    "author": "Michael Chen",
+    "role": "Cosmetic Patient"
+  },
+  {
+    "stars": "★★★★★",
+    "quote": "Brought my two kids in for their first checkup. The pediatric team was wonderful and patient. My kids actually enjoyed their visit!",
+    "initials": "AR",
+    "author": "Amanda Rivera",
+    "role": "Parent"
+  },
+  {
+    "stars": "★★★★☆",
+    "quote": "Had to get a root canal and was dreading it, but it went smoothly. Zero pain the next day. They really know what they are doing.",
+    "initials": "JT",
+    "author": "James Thompson",
+    "role": "Emergency Patient"
+  }
+]
